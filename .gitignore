@@ -5,5 +5,7 @@ dist/
 .env.*
 !.env.example
 *.local
+.venv/
+__pycache__/
 face-api/*.pkl
 face-api/students.local.sql

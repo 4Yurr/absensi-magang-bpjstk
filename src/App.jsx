@@ -32,6 +32,7 @@ import { supabase, supabaseConfigError } from "./supabase.js";
 const FACE_API_URL = (
   import.meta.env.VITE_FACE_API_URL || "http://localhost:8000"
 ).replace(/\/+$/, "");
+const PROJECT_REPORT_URL = `${import.meta.env.BASE_URL}laporan-proyek-absensi-magang.pdf`;
 
 const STORAGE_KEYS = {
   broker: "bpjstk-attendance-broker",
@@ -1087,6 +1088,10 @@ function AttendanceApp({ session, onLogout, authError }) {
             <Icon size={17} aria-hidden="true" /> {label}
           </button>
         ))}
+        <a className="nav-tab" href={PROJECT_REPORT_URL} download
+          aria-label="Unduh laporan proyek (PDF)">
+          <Download size={17} aria-hidden="true" /> Laporan
+        </a>
       </nav>
 
       {storageIssue && (

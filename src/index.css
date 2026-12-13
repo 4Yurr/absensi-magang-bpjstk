@@ -315,6 +315,7 @@ select:focus-visible {
   color: var(--color-muted);
   font-size: 13px;
   font-weight: 550;
+  text-decoration: none;
   white-space: nowrap;
 }
 
@@ -1094,7 +1095,7 @@ select:focus-visible {
   .page-nav {
     margin-top: 16px;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .nav-tab {
@@ -1104,6 +1105,8 @@ select:focus-visible {
     gap: 2px;
     padding-inline: 2px;
     font-size: 12px;
+    text-align: center;
+    white-space: normal;
   }
 
   .page-content {

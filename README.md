@@ -1,33 +1,34 @@
-# Absensi Mahasiswa Magang (RFID + Face Recognition)
+# Absensi Mahasiswa Magang
 
-Sistem pencatatan kehadiran mahasiswa magang BPJS Ketenagakerjaan yang menggabungkan pemindaian kartu RFID (via MQTT), verifikasi wajah berbasis InsightFace, dan penyimpanan data realtime di Supabase.
+Sistem absensi mahasiswa magang BPJS Ketenagakerjaan. Peserta dapat tap kartu RFID atau scan wajah. Kedua jalur mencatat Check-In dan Check-Out melalui Supabase.
 
-## Fitur Utama
-- **Verifikasi Ganda (RFID + Wajah):** Membaca UID kartu RFID lewat broker MQTT lalu memverifikasi wajah peserta melalui layanan `face-api` (FastAPI + InsightFace `buffalo_l` + cosine similarity).
-- **Dashboard Web Interaktif:** Antarmuka React 19 + Vite + Tailwind CSS untuk memantau status kehadiran peserta secara langsung.
-- **Integrasi Database:** Pencatatan kehadiran dan data peserta tersimpan di Supabase.
+## Laporan proyek
 
-## Struktur Proyek
-- `src/` : Aplikasi frontend React + Vite (`App.jsx`, `attendance.js`, `supabase.js`).
-- `face-api/` : Microservice Python FastAPI untuk ekstraksi embedding wajah dan endpoint `POST /verify-face`.
+Unduh PDF dari menu **Laporan** setelah login di aplikasi atau langsung dari repositori. [Laporan Proyek Absensi Mahasiswa Magang](public/laporan-proyek-absensi-magang.pdf)
 
-## Teknologi
-- **Frontend:** React 19, Vite, Tailwind CSS, MQTT.js, Supabase JS, Lucide React
-- **Face API:** Python, FastAPI, Uvicorn, InsightFace, ONNX Runtime, OpenCV, NumPy
+## Struktur proyek
 
-## Menjalankan Secara Lokal
+- `src/` memuat dashboard React, koneksi MQTT, autentikasi, dan pencatatan melalui Supabase.
+- `face-api/` memuat FastAPI, pengenalan wajah InsightFace, dan alat impor roster.
+- `public/` memuat PDF laporan yang disalin ke output build Vite.
 
-### Frontend
-```bash
-npm install
-npm run dev
+## Menjalankan layanan
+
+Frontend produksi berjalan di Vercel. Isi `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, dan `VITE_FACE_API_URL` di konfigurasi Production. URL Face API harus berupa alamat HTTPS yang dapat dijangkau browser. Untuk pengembangan lokal, salin `.env.example` ke `.env.local`, isi nilainya, lalu jalankan `npm ci` dan `npm run dev`.
+
+Untuk menyiapkan API dari folder utama proyek di PowerShell, siapkan database embedding tepercaya dan jalankan:
+
+```powershell
+Set-Location .\face-api
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### Face Recognition API
-```bash
-cd face-api
-pip install -r requirements.txt
-uvicorn main:app --reload
+Untuk menjalankan API dari folder `face-api`:
+
+```powershell
+$env:FACE_API_ALLOWED_ORIGINS = "https://absensi-rfid-facerecognition.vercel.app"
+.\.venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
-Salin `.env.example` menjadi `.env` dan isi konfigurasi Supabase/MQTT serta variabel `FACE_DATABASE_PATH` bila diperlukan.
+Atur `FACE_DATABASE_PATH` jika file database ditempatkan di luar lokasi bawaan. Atur broker dan prefix RFID melalui menu **Koneksi**. Jalankan `npm test` dan `npm run build` dari folder utama untuk memeriksa frontend.
